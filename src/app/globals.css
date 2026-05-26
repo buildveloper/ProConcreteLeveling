@@ -94,6 +94,7 @@
 
 html {
   scroll-behavior: smooth;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -103,6 +104,15 @@ body {
   transition: background-color 0.3s ease, color 0.3s ease;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+  height: auto;
 }
 
 /* ==============================
@@ -263,18 +273,18 @@ p {
    Utility Classes
    ============================== */
 .section-padding {
-  padding: 5rem 1.25rem;
+  padding: clamp(3.5rem, 8vw, 5.5rem) 1rem;
 }
 
 @media (min-width: 768px) {
   .section-padding {
-    padding: 6rem 2rem;
+    padding: clamp(4.5rem, 8vw, 6.5rem) 1.5rem;
   }
 }
 
 @media (min-width: 1024px) {
   .section-padding {
-    padding: 8rem 2rem;
+    padding: clamp(5.5rem, 8vw, 8rem) 2rem;
   }
 }
 
@@ -282,6 +292,29 @@ p {
   max-width: 1280px;
   margin: 0 auto;
   width: 100%;
+  padding-left: clamp(1rem, 3vw, 2rem);
+  padding-right: clamp(1rem, 3vw, 2rem);
+}
+
+@media (max-width: 767px) {
+  .container-wide [class*="text-7xl"],
+  .container-wide [class*="text-6xl"],
+  .container-wide [class*="text-5xl"] {
+    line-height: 1.15;
+  }
+
+  .btn-primary,
+  .btn-cta,
+  .btn-outline {
+    width: 100%;
+    min-height: 2.875rem;
+    padding-inline: 1rem;
+  }
+
+  .section-subtitle {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
 }
 
 /* ==============================
